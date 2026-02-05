@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>New Employees</h2>
+    <div class="form-container">
+      <input type="text" id="name" placeholder="Enter Name" />
+      <input type="text" id="profession" placeholder="Enter Profession" />
+      <input type="number" id="age" placeholder="Enter Age" />
+      <br /><br />
+      <button onclick="addEmployee()">Add User</button>
+
+      <div id="message"></div>
+    </div>
+
+    <h3>Added Employees</h3>
+    <p id="count">You have 0 Employees.</p>
+
+    <div id="employeeList"></div>
+    <script>
+      let employees = [];
+      let idCounter = 1;
+
+      function addEmployee() {
+        const name = document.getElementById("name").value;
+        const profession = document.getElementById("profession").value;
+        const age = document.getElementById("age").value;
+        const messageDiv = document.getElementById("message");
+
+        if (!name || !profession || !age) {
+          messageDiv.innerHTML = `<p class="error">Error : Please Make sure All the fields are filled before adding in an employee !</p>`;
+          return;
+        }
+
+        const employee = {
+          id: idCounter++,
+          name,
+          profession,
+          age: Number(age),
+        };
+
+        employees.push(employee);
+
+        messageDiv.innerHTML = `<p class="success">Success : Employee Added!</p>`;
+
+        document.getElementById("name").value = "";
+        document.getElementById("profession").value = "";
+        document.getElementById("age").value = "";
+
+        renderEmployees();
+      }
+
+      function renderEmployees() {
+        const list = document.getElementById("employeeList");
+        const count = document.getElementById("count");
+
+        list.innerHTML = "";
+
+        employees.forEach((emp) => {
+          const div = document.createElement("div");
+          div.className = "emplyee";
+
+          div.innerHTML = `
+            <div>${emp.id}. Name : ${emp.name}</div>
+          <div>Profession : ${emp.profession}</div>
+          <div>Age : ${emp.age}</div>
+          <button onclick="deleteEmployee(${emp.id})">Delete User</button>
+            `;
+          list.appendChild(div);
+        });
+
+        count.textContent = `You have ${employees.length} Employees.`;
+      }
+
+      function deleteEmployee(id) {
+        employees = employees.filter((emp) => emp.id !== id);
+        document.getElementById("message").innerHTML = "";
+        renderEmployees();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+body {
+  background-color: #111;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 30px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.form-container {
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 8px;
+  margin-right: 10px;
+  border: 1px solid #777;
+  background-color: #000;
+  color: #fff;
+}
+
+button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
+
+.success {
+  color: green;
+  margin-top: 10px;
+}
+
+.employee {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.employee div {
+  border: 1px solid #777;
+  padding: 6px 10px;
+  margin-right: 10px;
+}
+
+.employee button {
+  background-color: #fff;
+  border: none;
+  padding: 6px 10px;
+}
+.error {
+  color: red;
+}
+
+.success {
+  color: green;
+}
